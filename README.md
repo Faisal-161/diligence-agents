@@ -4,7 +4,18 @@
 
 Give it a vendor name. A **planner** breaks the review into research tasks, **you approve the plan**, **researcher** agents investigate each area in parallel, an **analyst** writes a risk report with a recommendation, and a **critic** verifies every claim against its cited source and sends the report back until it holds up. The repo also benchmarks this against a **single-agent** baseline on quality, cost and time.
 
+[![CI](https://github.com/Faisal-161/diligence-agents/actions/workflows/ci.yml/badge.svg)](https://github.com/Faisal-161/diligence-agents/actions/workflows/ci.yml)
+
 > All companies and documents in `data/` are fictional, created for the benchmark.
+
+**The headline result:** on six vendors with known answers, the multi-agent system made the right call on all six; the single agent got four, rejected a healthy vendor over another company's fraud lawsuit, and cited other companies' documents 39 times. The multi-agent run cost about 2.3x more. [Details](#benchmark)
+
+The case that separates them, Greenleaf Facilities (a 2024 lawsuit that was **dismissed** in 2025):
+
+| | Multi-agent | Single agent |
+| --- | --- | --- |
+| Recommendation | Approve (correct) | Reject |
+| Why | The legal researcher's scoped search found the dismissal, and every claim passed the critic's source check | One broad search pulled in Summit Print Co's ongoing fraud case and reported it under Greenleaf; nothing checked it |
 
 ---
 
@@ -52,7 +63,7 @@ Tests use deliberately bad fake models: one researcher that invents "50,000 empl
 
 ## Benchmark
 
-Six vendors with a known correct outcome: healthy, remediated breach, fraud plus tax lien, going-concern warning, a lawsuit **later dismissed** (the system has to reconcile two sources), and a four-month-old shell company. Same tools and data for both architectures. Reproduce with `make eval`.
+Six vendors with a known correct outcome: healthy, remediated breach, fraud plus tax lien, going-concern warning, a lawsuit **later dismissed** (the system has to reconcile two sources), and a four-month-old shell company. Same tools and data for both architectures. Reproduce with `make eval` (offline, no API key, under a second).
 
 | Metric | Multi-agent | Single agent |
 | --- | --- | --- |
@@ -135,6 +146,6 @@ ui/            Streamlit demo with plan review
 
 ## About
 
-Built by **Md Faisal Islam**, AI Engineer. Also see [MedTrace](https://github.com/Faisal-161/medtrace) (citation-grounded medical RAG) and [DocFlow Agent](https://github.com/Faisal-161/docflow-agent) (agentic invoice processing with human approval). faisalislam1610@gmail.com
+Built by **Md Faisal Islam**, AI Engineer ([portfolio](https://faisal-161.github.io/cv2/)). Also see [MedTrace](https://github.com/Faisal-161/medtrace) (citation-grounded medical RAG) and [DocFlow Agent](https://github.com/Faisal-161/docflow-agent) (agentic invoice processing with human approval). faisalislam1610@gmail.com
 
 MIT License.
